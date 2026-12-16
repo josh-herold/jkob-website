@@ -5,6 +5,9 @@
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^www\.jkob-berlin\.de$ [NC]
   RewriteRule ^(.*)$ https://jkob-berlin.de/$1 [R=301,L]
+
+  # Alte Seite /konzerte/ ist jetzt der Konzertkalender
+  RewriteRule ^konzerte/?$ https://jkob-berlin.de/kalender/ [R=301,L]
 </IfModule>
 
 # Eigene Fehlerseite statt der Standardseite des Servers
