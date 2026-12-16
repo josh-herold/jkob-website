@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 export default function robots(): MetadataRoute.Robots {
     // Die Testversion auf GitHub Pages hat zusätzlich "noindex" in jeder Seite (siehe lib/site.ts).
     return {
-        rules: { userAgent: "*", allow: "/" },
+        rules: { userAgent: "*", allow: "/", disallow: "/admin/" },
         ...(IS_PREVIEW ? {} : { sitemap: `${SITE_URL}/sitemap.xml` }),
     };
 }

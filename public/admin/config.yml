@@ -1,0 +1,109 @@
+# Eingabemaske für die Konzerttermine (Sveltia CMS), erreichbar unter /admin/
+# Doku: https://sveltiacms.app/docs
+#
+# Speichern erzeugt einen Commit im GitHub-Repo. Die GitHub Action baut die
+# Seite daraufhin neu und lädt sie per FTP hoch (dauert ca. 2 Minuten).
+
+backend:
+  name: github
+  repo: josh-herold/jkob-website
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: 'Termin angelegt: {{slug}}'
+    update: 'Termin geändert: {{slug}}'
+    delete: 'Termin gelöscht: {{slug}}'
+    uploadMedia: 'Bild hochgeladen: {{path}}'
+    updateMedia: 'Bild geändert: {{path}}'
+    deleteMedia: 'Bild gelöscht: {{path}}'
+
+# Hochgeladene Bilder landen in public/events/ und sind unter /events/… erreichbar
+media_folder: public/events
+public_folder: /events
+
+collections:
+  - name: konzerte
+    label: Konzerte
+    label_singular: Konzert
+    description: >-
+      Alle Termine für den Konzertkalender und die Startseite. Vergangene Konzerte
+      werden automatisch unter „Vergangene Konzerte“ angezeigt.
+    file: data/events.json
+    identifier_field: title
+    summary: '{{date}} · {{title}}'
+    sortable_fields: [date, title]
+    fields:
+      - name: title
+        label: Titel
+        hint: z. B. „Neujahrskonzert“
+
+      - name: subtitle
+        label: Untertitel
+        required: false
+        hint: z. B. das Hauptwerk des Abends
+
+      - name: date
+        label: Datum
+        widget: datetime
+        type: date
+
+      - name: time
+        label: Uhrzeit
+        widget: datetime
+        type: time
+        default: '20:00'
+
+      - name: venue
+        label: Ort
+        hint: z. B. „Philharmonie Großer Saal, Berlin“
+
+      - name: categories
+        label: Art
+        widget: select
+        multiple: true
+        min: 1
+        default: [Konzert]
+        options: [Konzert, Kammermusik, Education, Gastspiel]
+
+      - name: performers
+        label: Mitwirkende
+        widget: list
+        required: false
+        hint: Eine Person pro Zeile, im Format „Name, Rolle“, z. B. „Ludwig Niesner, Dirigent“
+
+      - name: program
+        label: Programm
+        widget: list
+        required: false
+        hint: Ein Werk pro Zeile, z. B. „Schumann - Sinfonie Nr. 3“
+
+      - name: image
+        label: Bild
+        widget: image
+        required: false
+        hint: Querformat, am besten mindestens 1200 Pixel breit
+
+      - name: imageCredit
+        label: Bildnachweis
+        required: false
+        hint: z. B. „Foto: Max Mustermann“
+
+      - name: status
+        label: Tickets
+        widget: select
+        default: tickets
+        options:
+          - { label: 'Tickets verfügbar', value: tickets }
+          - { label: 'Nur noch wenige Tickets', value: few }
+          - { label: 'Ausverkauft', value: soldout }
+          - { label: 'Eintritt frei', value: free }
+
+      - name: ticketUrl
+        label: Ticket-Link
+        required: false
+        hint: Link zum Ticketshop, z. B. bei SnapTicket
+
+      - name: infoUrl
+        label: Info-Link
+        required: false
+        hint: Optionaler Link mit weiteren Infos, z. B. zur Website des Veranstaltungsorts

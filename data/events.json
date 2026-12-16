@@ -1,0 +1,41 @@
+[
+  {
+    "title": "Jubiläumskonzert des JKOB",
+    "subtitle": "Mahler Symphonie Nr. 2 c-Moll »Auferstehung«",
+    "date": "2026-10-13",
+    "time": "20:00",
+    "venue": "Philharmonie Großer Saal, Berlin",
+    "categories": ["Konzert"],
+    "performers": [
+      "Kilian Schubert, Dirigent",
+      "Heike Peetz, Sopran",
+      "Laura Murphy, Mezzosopran",
+      "Großer Chor des Collegium Musicum"
+    ],
+    "program": [],
+    "image": "/events/header.jpg",
+    "imageCredit": "",
+    "status": "few",
+    "ticketUrl": "https://shop.snapticket.de/event/jubilaumskonzert-des-jkob-cfck0w",
+    "infoUrl": "https://www.berliner-philharmoniker.de/"
+  },
+  {
+    "title": "Neujahrskonzert",
+    "subtitle": "",
+    "date": "2027-01-10",
+    "time": "20:00",
+    "venue": "Großer Saal der UDK, Berlin",
+    "categories": ["Konzert"],
+    "performers": ["Ludwig Niesner, Dirigent", "Julia Stephan, Solistin"],
+    "program": [
+      "Glinka - Overtüre zu Ruslan und Ludmila",
+      "Saint-Saens - Klavierkonzert Nr.5",
+      "Schumann - Sinfonie Nr.3"
+    ],
+    "image": "/gallery/orchester.webp",
+    "imageCredit": "",
+    "status": "tickets",
+    "ticketUrl": "https://shop.snapticket.de/seller/jugendkammerorchesterberlin-xkzo",
+    "infoUrl": ""
+  }
+]
