@@ -1,0 +1,127 @@
+.bars {
+    --h: clamp(18rem, 46vw, 32rem);
+    --gap: 0.5rem;
+    --overlap: 0.12;
+    /* Anteil der Höhe, der in die Überschrift hineinragt */
+
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: var(--gap);
+    height: var(--h);
+    margin-top: calc(var(--h) * var(--overlap) * -1);
+    perspective: 900px;
+    pointer-events: none;
+}
+
+.bar {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 72%;
+    overflow: hidden;
+    pointer-events: auto;
+    transform-origin: center bottom;
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.12);
+    transition:
+        height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+        transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.5s ease;
+
+}
+
+/* Jeder Balken zeigt seinen Ausschnitt desselben Bildes.
+   Das Bild hat immer die volle Höhe des Containers und sitzt unten,
+   so deckt ein höherer Balken mehr davon auf. */
+.slice {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--h);
+    background-image: var(--hero-image);
+    background-repeat: no-repeat;
+    background-size: calc(var(--n) * 100%) 100%;
+    background-position: calc(var(--i) / (var(--n) - 1) * 100%) bottom;
+}
+
+.outline {
+    color: #fff;
+    -webkit-text-stroke: clamp(2px, 0.5vw, 1px) #000;
+    paint-order: stroke fill;
+    text-shadow: none;
+}
+
+.line {
+    display: block;
+}
+
+.stage {
+    overflow-x: clip;
+    /* Zeilen werden am Rand abgeschnitten, es entsteht kein seitlicher Scrollbalken */
+}
+
+.line {
+    animation: slide-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.line:nth-child(odd) {
+    --from: -140%;
+}
+
+.line:nth-child(even) {
+    --from: 190%;
+}
+
+.line:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.line:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes slide-in {
+    from {
+        transform: translateX(var(--from));
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .line {
+        animation: none;
+    }
+}
+
+@media (hover: hover) {
+
+    /* Nachbarn steigen ein Stück mit */
+    .bar:hover+.bar,
+    .bar:has(+ .bar:hover) {
+        height: 78%;
+        transform: translateZ(15px);
+    }
+
+    /* Balken unter der Maus */
+    .bar:hover {
+        height: 100%;
+        transform: translateZ(55px);
+        box-shadow: 0 1.25rem 2rem rgb(0 0 0 / 0.28);
+        z-index: 1;
+    }
+}
+
+.mobileBreak {
+    display: none;
+}
+
+@media (max-width: 40rem) {
+    .mobileBreak {
+        display: inline;
+    }
+}

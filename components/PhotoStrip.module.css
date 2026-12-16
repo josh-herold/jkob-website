@@ -1,0 +1,75 @@
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.head h2 {
+    margin: 0;
+}
+
+.strip {
+    display: flex;
+    width: 100vw;
+    margin-top: 1.75rem;
+    margin-left: calc(50% - 50vw);
+    height: clamp(14rem, 36vw, 30rem);
+    overflow: clip;
+
+}
+
+.photo {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.image {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    transition: transform 0.6s ease;
+}
+
+.galleryButton {
+    margin-top: 1rem;
+    padding: 1rem 2rem;
+    border-radius: 1px;
+    border: 1px solid var(--line);
+    color: var(--text);
+    background-color: white;
+    font-size: 1.1rem;
+    z-index: 0;
+}
+
+/* Startzustand: seitlich außerhalb, unsichtbar */
+.armed .photo {
+    opacity: 0;
+    transform: translateX(calc(var(--d) * 60vw));
+}
+
+/* Endzustand: nacheinander einfahren */
+.armed.in .photo {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 0.8s ease,
+        transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i) * 0.18s);
+}
+
+@media (hover: hover) {
+    .photo:hover .image {
+        transform: scale(1.05);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image {
+        transition: none;
+    }
+}

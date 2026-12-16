@@ -1,0 +1,15 @@
+/* Startzustand: etwas tiefer, unsichtbar */
+.item {
+    opacity: 0;
+    transform: translateY(32px);
+    will-change: transform, opacity;
+}
+
+/* Endzustand */
+.in {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 0.6s ease-out,
+        transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+}

@@ -1,0 +1,119 @@
+.slider {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    position: relative;
+    flex: 0 0 100%;
+    margin: 0;
+    padding-bottom: 3.5rem;
+    /* Platz, in den die Infobox unter das Bild ragt */
+    scroll-snap-align: start;
+}
+
+.image {
+    display: block;
+    width: 100%;
+    height: clamp(18rem, 48vw, 36rem);
+    object-fit: cover;
+    background: var(--c);
+}
+
+.box {
+    position: absolute;
+    font-family: "Outfit";
+    bottom: 0;
+    left: calc(max(0px, (100% - var(--page-width)) / 2) + var(--gutter));
+    display: grid;
+    gap: 0.35rem;
+    width: min(22rem, calc(100% - 2 * var(--gutter)));
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.14);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.box strong {
+    font-family: var(--font-ui);
+    font-size: 1.1rem;
+}
+
+.box span {
+    color: var(--muted);
+}
+
+.controls {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+}
+
+.count {
+    margin-right: 0.5rem;
+    color: var(--muted);
+}
+
+.controls button {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--accent);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.controls button:hover:not(:disabled) {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+.controls button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.cover {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.image {
+    transition: transform 0.6s ease;
+}
+
+@media (hover: hover) {
+    .slide:hover .image {
+        transform: scale(1.02);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image {
+        transition: none;
+    }
+}
