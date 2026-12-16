@@ -4,6 +4,14 @@ import Slider from "../components/Slider";
 import Members from "../components/Members";
 import PhotoStrip from "../components/PhotoStrip";
 import UpcomingEvents from "../components/UpcomingEvents";
+import { pageMeta } from "../lib/site";
+import { EventsJsonLd } from "../components/JsonLd";
+
+export const metadata = pageMeta({
+    path: "/",
+    description:
+        "Das Junge Kammerorchester Berlin: junge Musikerinnen und Musiker mit Konzerten in der Berliner Philharmonie und ganz Berlin. Aktuelle Termine und Tickets.",
+});
 
 const BAR_COUNT = 7;
 
@@ -41,6 +49,7 @@ export default function HomePage() {
       </section>
       <Slider />
       <UpcomingEvents />
+      <EventsJsonLd />
       <Members linkHref="/orchester" linkLabel="Das ganze Orchester" />
       <PhotoStrip />
 

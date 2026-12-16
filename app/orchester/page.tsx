@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import Members from "../../components/Members";
 import { orchestra } from "../../data/orchestra";
 import { asset } from "../../lib/asset";
 import styles from "./page.module.css";
 import Reveal from "../../components/Reveal";
+import { pageMeta } from "../../lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
     title: "Orchester",
-    description: "Das Junge Kammerorchester Berlin: wer wir sind und wer bei uns spielt.",
-};
+    path: "/orchester/",
+    description:
+        "Das Junge Kammerorchester Berlin: wer wir sind, wer bei uns spielt und wer dirigiert.",
+});
 
 export default function OrchesterPage() {
     return (

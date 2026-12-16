@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
 import PastConcerts from "../../components/PastConcerts";
 import styles from "./page.module.css";
+import { pageMeta } from "../../lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
     title: "Konzerte",
-};
+    path: "/konzerte/",
+    description:
+        "Aktuelle Konzerte und Rückblick auf vergangene Auftritte des Jungen Kammerorchesters Berlin.",
+});
 
 export default function KonzertePage() {
     return (

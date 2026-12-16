@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import Reveal from "../../components/Reveal";
 import ViolinHero from "../../components/ViolinHero";
 import styles from "../orchester/page.module.css";
+import { pageMeta } from "../../lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
     title: "Zweites Orchester",
-    description: "Informationen zum zweiten Orchester des Junges Kammerorchester Berlin.",
-};
+    path: "/orchester-zwei/",
+    description:
+        "Informationen zum zweiten Orchester des Jungen Kammerorchesters Berlin.",
+});
 
 export default function ZweitesOrchesterPage() {
     return (

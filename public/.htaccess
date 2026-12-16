@@ -1,0 +1,11 @@
+# Wird per FTP auf den Webspace (Apache) geladen. Auf GitHub Pages ohne Wirkung.
+
+# www.jkob-berlin.de -> jkob-berlin.de (eine einzige Adresse für Google)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.jkob-berlin\.de$ [NC]
+  RewriteRule ^(.*)$ https://jkob-berlin.de/$1 [R=301,L]
+</IfModule>
+
+# Eigene Fehlerseite statt der Standardseite des Servers
+ErrorDocument 404 /404.html

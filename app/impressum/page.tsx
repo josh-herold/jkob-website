@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
 import styles from "./page.module.css";
+import { pageMeta } from "../../lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
     title: "Impressum",
-};
+    path: "/impressum/",
+    description:
+        "Impressum des Junges Kammerorchester Berlin e.V. mit Anschrift, Vertretung und Kontakt.",
+});
 
 export default function ImpressumPage() {
     return (

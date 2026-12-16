@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "../lib/site";
 
 export const dynamic = "force-static";
-
-const base = "https://jkob-berlin.de";
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const pages = ["", "kalender", "orchester", "verein", "galerie", "kontakt", "impressum", "datenschutz"];
     return pages.map((p) => ({
-        url: p ? `${base}/${p}/` : `${base}/`,
+        url: p ? `${SITE_URL}/${p}/` : `${SITE_URL}/`,
     }));
 }

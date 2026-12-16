@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
 import styles from "./page.module.css";
+import { pageMeta } from "../../lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
     title: "Kontakt",
-};
+    path: "/kontakt/",
+    description:
+        "So erreichst du das Junge Kammerorchester Berlin: E-Mail, Telefon und Adresse für Anfragen, Konzerte und Kooperationen.",
+});
 
 export default function KontaktPage() {
     return (

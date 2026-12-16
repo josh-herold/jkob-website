@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
 import styles from "./page.module.css";
+import { pageMeta } from "../../lib/site";
 
-export const metadata: Metadata = {
-  title: "Datenschutz",
-  robots: { index: true, follow: true },
-};
+export const metadata = pageMeta({
+    title: "Datenschutz",
+    path: "/datenschutz/",
+    description:
+        "Datenschutzerklärung des Junges Kammerorchester Berlin e.V.: welche Daten beim Besuch dieser Website verarbeitet werden.",
+});
 
 export default function DatenschutzPage() {
   return (
@@ -18,9 +20,11 @@ export default function DatenschutzPage() {
         <br />
         Junges Kammerorchester Berlin e.V.
         <br />
-         Till Schwabenbauer<br />
-                            Weseler Str. 16<br />
-                            10318 Berlin
+        Kilian Schubert
+        <br />
+        Albrechtstraße 11
+        <br />
+        10117 Berlin
         <br />
         E-Mail: info(at)jkob-berlin.de
       </p>

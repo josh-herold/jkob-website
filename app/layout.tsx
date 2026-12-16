@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { asset } from "../lib/asset";
+import { baseMetadata } from "../lib/site";
+import { OrganizationJsonLd } from "../components/JsonLd";
 import { Outfit, Archivo } from "next/font/google";
 import ScrollTopLink from "../components/ScrollTopLink";
 import MenuDrawer from "../components/MenuDrawer";
@@ -17,8 +19,9 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "JKOB - Junges Kammerorchester Berlin",
-  description: "Willkommen auf der Homepage des JKOB Berlin",
+  ...baseMetadata,
+  description:
+    "Das Junge Kammerorchester Berlin: junge Musikerinnen und Musiker mit Konzerten in der Berliner Philharmonie und ganz Berlin.",
   icons: {
     icon: asset("/logo-schwarz.png"),
   },
@@ -30,6 +33,7 @@ export default function RootLayout({
   return (
     <html lang="de" className={`${outfit.variable} ${archivo.variable}`} suppressHydrationWarning>
       <body>
+        <OrganizationJsonLd />
         <header className="site-header">
           <ScrollTopLink className="logo" href="/">
             <img src={asset("/logo1.png")} alt="JKOB Logo" />

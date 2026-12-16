@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
 import Calendar from "../../components/Calendar";
 import styles from "./page.module.css";
+import { pageMeta } from "../../lib/site";
+import { EventsJsonLd } from "../../components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Kalender",
-  description: "Alle Konzerte und Auftritte im Überblick.",
-};
+export const metadata = pageMeta({
+    title: "Kalender",
+    path: "/kalender/",
+    description:
+        "Alle Konzerte des Jungen Kammerorchesters Berlin mit Datum, Ort, Programm und Tickets im Überblick.",
+});
 
 export default function KalenderPage() {
   return (
@@ -15,6 +18,7 @@ export default function KalenderPage() {
         <p className="lead">Alle Auftritte im Überblick. Filtere nach Art oder suche nach einem Werk.</p>
       </section>
       <Calendar />
+      <EventsJsonLd />
     </main>
   );
 }

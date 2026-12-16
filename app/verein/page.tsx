@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "../../components/Reveal";
 import { asset } from "../../lib/asset";
 import styles from "./page.module.css";
+import { pageMeta } from "../../lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
     title: "Verein",
-    description: "Der selbstorganisierte, gemeinnützige Verein hinter dem Jungen Kammerorchester Berlin.",
-};
+    path: "/verein/",
+    description:
+        "Der selbstorganisierte, gemeinnützige Verein hinter dem Jungen Kammerorchester Berlin.",
+});
 
 export default function VereinPage() {
     return (

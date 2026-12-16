@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
 import Gallery from "../../components/Gallery";
 import styles from "./page.module.css";
+import { pageMeta } from "../../lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
     title: "Galerie",
-    description: "Fotos von Konzerten, Proben und hinter den Kulissen.",
-};
+    path: "/galerie/",
+    description:
+        "Fotos des Jungen Kammerorchesters Berlin von Konzerten, Proben und hinter den Kulissen.",
+});
 
 export default function GaleriePage() {
     return (
